@@ -3,8 +3,8 @@
 ;  Code released under the MIT license.
 ;--------------------------------------------------------------------------------------------
 
-#APP_VERSION$     = "1.3"
-#VERSION          = 1.3
+#APP_VERSION$     = "1.4"
+#VERSION          = 1.4
 
 ; CheckerBoard
 #BOARD_SIZE       = 15
@@ -29,6 +29,17 @@
 #CHK_SOUND        = 14
 #LBL_VERSION      = 15
 #CHK_MUSIC        = 16
+#BTN_SAVE_RECORD  = 17
+#BTN_OPEN_REPLAY  = 18
+#BTN_REPLAY_PREV  = 19
+#BTN_REPLAY_PLAY  = 20
+#BTN_REPLAY_NEXT  = 21
+#BTN_REPLAY_END   = 22
+#BTN_REPLAY_EXIT  = 23
+
+; Game record (.tgk)
+#RECORD_FORMAT$   = "TGK1"
+#REPLAY_STEP_MS    = 450
 
 ; Piece
 #PLAYER_NONE      = 0
@@ -111,6 +122,7 @@ Declare.i BoardPosY(by.i)
 Declare.i CheckDirection(x.i, y.i, dx.i, dy.i, player.i)
 Declare.b CheckWin(x.i, y.i, player.i)
 Declare.b CheckDraw()
+Declare ApplyGameEndVisual(wonPlayer.i, isDraw.i)
 Declare FinishGame(wonPlayer.i, isDraw.i)
 Declare.b HasFourInRow(x.i, y.i, player.i)
 Declare PlayMoveSound(mover.i, x.i, y.i, fromNetwork.i)
@@ -171,3 +183,13 @@ Declare AiScheduleMove()
 Declare AiPoll()
 Declare AiCancelPending()
 Declare AiStartGame()
+
+Declare SaveGameRecord()
+Declare OpenGameReplay()
+Declare StopReplay()
+Declare ReplayStepForward()
+Declare ReplayStepBack()
+Declare ReplayGoEnd()
+Declare ReplayToggleAuto()
+Declare ReplayPoll()
+Declare SetReplayToolbarEnabled(replayOn.i)

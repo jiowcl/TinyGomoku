@@ -28,6 +28,8 @@ Open `TinyGomoku/TinyGomoku.pbp` in PureBasic, or compile `TinyGomoku/TinyGomoku
 - **Join Room** — enter the host IP/port and connect (you play White).
 
 **Restart** resets the board. **Back a Move** undoes one move in Local mode, or a human+AI pair in vs AI mode.  
+**Save Game** writes the current move list to a `.tgk` text file.  
+**Open Replay** loads a `.tgk` file and step through moves with **Prev** / **Next**, **Play** (auto), **End**, or **Done** to exit review.  
 **Sound** toggles SFX. **Music** toggles background music (requires `Sound/bgm.wav` or a tracker module next to the exe).  
 Difficulty, side, IP/port, sound, and music preferences are remembered in `TinyGomoku.ini` next to the executable.
 
@@ -40,9 +42,10 @@ Difficulty, side, IP/port, sound, and music preferences are remembered in `TinyG
 - Optional BGM (`LoadMusic`) with fade-out on game end
 - Place animation (ease + overshoot), shaded stones, win-line pulse, result fade-in
 - Undo fade-out and short victory particle burst
+- Game records (`.tgk`) and in-app replay with step / auto play
 - Four-in-a-row threat cue sound for the defending side
 - Undo / Restart / Sound / Music toggles
-- Version shown in the window title and UI (`v1.3`)
+- Version shown in the window title and UI (`v1.4`)
 
 ## License
 

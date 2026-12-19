@@ -282,7 +282,7 @@ Procedure DrawBoardContent()
     Circle(sx, sy, r, RGB(93, 64, 55))
   Next
 
-  If Not gameOver And hoverX >= 0 And hoverY >= 0 And board(hoverX, hoverY) = #PLAYER_NONE
+  If Not replayActive And Not gameOver And hoverX >= 0 And hoverY >= 0 And board(hoverX, hoverY) = #PLAYER_NONE
     If gameMode = #MODE_LOCAL Or gameMode = #MODE_AI Or (networkConnected And currentPlayer = myPlayer)
       If Not (gameMode = #MODE_AI And currentPlayer = aiPlayer)
         hx = BoardPosX(hoverX) : hy = BoardPosY(hoverY)

@@ -71,6 +71,19 @@ Global musicFadeFrom.i = 0
 
 Global soundPath.s = "./Sound/"
 
+; Game record / replay
+Global replayActive.i = #False
+Global replayAuto.i = #False
+Global replayNextAt.i = 0
+Global replayShown.i = 0
+Global replayStoredCount.i = 0
+Global replaySavedMode.i = #MODE_LOCAL
+Global replayStoredResult.s = "ongoing"
+Global replayStoredMode.s = "local"
+Global Dim replayStoreX.i(#MAX_MOVES - 1)
+Global Dim replayStoreY.i(#MAX_MOVES - 1)
+Global Dim replayStorePlayer.i(#MAX_MOVES - 1)
+
 ; Sounds
 LoadSound(#SOUND_PUTDOWN_PIECE, soundPath + "100.wav")
 LoadSound(#SOUND_PUTDOWN_PIECE_4, soundPath + "101.wav")

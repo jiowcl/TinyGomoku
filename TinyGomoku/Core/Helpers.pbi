@@ -190,6 +190,13 @@ Procedure LoadUIFont()
     SetGadgetFont(#CHK_SOUND, FontID(uiFont))
     SetGadgetFont(#CHK_MUSIC, FontID(uiFont))
     SetGadgetFont(#LBL_VERSION, FontID(uiFont))
+    SetGadgetFont(#BTN_SAVE_RECORD, FontID(uiFont))
+    SetGadgetFont(#BTN_OPEN_REPLAY, FontID(uiFont))
+    SetGadgetFont(#BTN_REPLAY_PREV, FontID(uiFont))
+    SetGadgetFont(#BTN_REPLAY_PLAY, FontID(uiFont))
+    SetGadgetFont(#BTN_REPLAY_NEXT, FontID(uiFont))
+    SetGadgetFont(#BTN_REPLAY_END, FontID(uiFont))
+    SetGadgetFont(#BTN_REPLAY_EXIT, FontID(uiFont))
   EndIf
 
   statusFont = LoadFont(#PB_Any, "Microsoft JhengHei UI", 14, #PB_Font_HighQuality | #PB_Font_Bold)

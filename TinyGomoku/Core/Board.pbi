@@ -231,12 +231,13 @@ Procedure.b CheckDraw()
 EndProcedure
 
 ; <summary>
-; CheckDraw
+; ApplyGameEndVisual
+; Win/draw overlay only (replay uses this without SFX or BGM changes).
 ; </summary>
 ; <param name="wonPlayer">integer</param>
 ; <param name="isDraw">integer</param>
 ; <returns>Returns void.</returns>
-Procedure FinishGame(wonPlayer.i, isDraw.i)
+Procedure ApplyGameEndVisual(wonPlayer.i, isDraw.i)
   gameOver = #True
   resultFxAt = ElapsedMilliseconds()
   ClearUndoFx()
@@ -245,20 +246,31 @@ Procedure FinishGame(wonPlayer.i, isDraw.i)
     winner = #PLAYER_NONE
     winFxAt = 0
     ClearParticleFx()
-    
-    SetGadgetText(#LBL_STATUS, "Draw")
   Else
     winner = wonPlayer
     winFxAt = ElapsedMilliseconds()
     SpawnWinParticles()
-    
-    If winner = #PLAYER_BLACK
-      SetGadgetText(#LBL_STATUS, "Black Wins")
-    Else
-      SetGadgetText(#LBL_STATUS, "White Wins")
-    EndIf
   EndIf
-  
+EndProcedure
+
+; <summary>
+; FinishGame
+; Ends a live game: visual state, status text, win SFX, and BGM fade-out.
+; </summary>
+; <param name="wonPlayer">integer</param>
+; <param name="isDraw">integer</param>
+; <returns>Returns void.</returns>
+Procedure FinishGame(wonPlayer.i, isDraw.i)
+  ApplyGameEndVisual(wonPlayer, isDraw)
+
+  If isDraw
+    SetGadgetText(#LBL_STATUS, "Draw")
+  ElseIf wonPlayer = #PLAYER_BLACK
+    SetGadgetText(#LBL_STATUS, "Black Wins")
+  Else
+    SetGadgetText(#LBL_STATUS, "White Wins")
+  EndIf
+
   PlaySoundSafe(#SOUND_COMPLETED_GAME)
   FadeOutBgm()
 EndProcedure

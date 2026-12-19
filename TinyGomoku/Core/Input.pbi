@@ -5,11 +5,16 @@
 
 ; <summary>
 ; TryPlaceAt
+; Places a stone when rules allow; ignored during .tgk replay review.
 ; </summary>
 ; <param name="x">integer</param>
 ; <param name="y">integer</param>
 ; <returns>Returns void.</returns>
 Procedure TryPlaceAt(x.i, y.i)
+  If replayActive
+    ProcedureReturn
+  EndIf
+
   If ApplyMove(x, y, #False)
     If gameMode <> #MODE_LOCAL And gameMode <> #MODE_AI And networkConnected
       NetSendLine("MOVE|" + Str(x) + "|" + Str(y))
@@ -52,6 +57,10 @@ Procedure CanvasGadgetEvent()
       EndIf
 
     Case #PB_EventType_LeftButtonUp
+      If replayActive
+        ProcedureReturn
+      EndIf
+
       If gameOver
         ProcedureReturn
       EndIf

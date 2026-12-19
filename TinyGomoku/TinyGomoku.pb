@@ -25,10 +25,11 @@ IncludeFile "./Core/Drawing.pbi"
 IncludeFile "./Core/Music.pbi"
 IncludeFile "./Core/Network.pbi"
 IncludeFile "./Core/AI.pbi"
+IncludeFile "./Core/Record.pbi"
 IncludeFile "./Core/Input.pbi"
 
 ; Ui
-If OpenWindow(#WIN_MAIN, #PB_Ignore, #PB_Ignore, 580, 820, "TinyGomoku " + #APP_VERSION$ + " by Jiowcl", #PB_Window_SystemMenu | #PB_Window_MinimizeGadget | #PB_Window_ScreenCentered)
+If OpenWindow(#WIN_MAIN, #PB_Ignore, #PB_Ignore, 580, 854, "TinyGomoku " + #APP_VERSION$ + " by Jiowcl", #PB_Window_SystemMenu | #PB_Window_MinimizeGadget | #PB_Window_ScreenCentered)
   CanvasGadget(#CANVAS, 15, 15, canvasW, canvasH)
   
   TextGadget(#LBL_NET, 15, 575, 550, 20, "Two-Player Battle in this Game")
@@ -52,16 +53,24 @@ If OpenWindow(#WIN_MAIN, #PB_Ignore, #PB_Ignore, 580, 820, "TinyGomoku " + #APP_
   ButtonGadget(#BTN_HOST, 15, 634, 270, 30, "Create a Room")
   ButtonGadget(#BTN_JOIN, 295, 634, 270, 30, "Join Room")
   
-  ButtonGadget(#BTN_RESTART, 15, 688, 270, 35, "Restart")
-  ButtonGadget(#BTN_UNDO, 295, 688, 270, 35, "Back a Move")
+  ButtonGadget(#BTN_SAVE_RECORD, 15, 668, 135, 30, "Save Game")
+  ButtonGadget(#BTN_OPEN_REPLAY, 155, 668, 135, 30, "Open Replay")
+  ButtonGadget(#BTN_REPLAY_PREV, 295, 668, 55, 30, "Prev")
+  ButtonGadget(#BTN_REPLAY_PLAY, 355, 668, 55, 30, "Play")
+  ButtonGadget(#BTN_REPLAY_NEXT, 415, 668, 55, 30, "Next")
+  ButtonGadget(#BTN_REPLAY_END, 475, 668, 40, 30, "End")
+  ButtonGadget(#BTN_REPLAY_EXIT, 520, 668, 45, 30, "Done")
 
-  CheckBoxGadget(#CHK_SOUND, 15, 732, 90, 24, "Sound")
+  ButtonGadget(#BTN_RESTART, 15, 706, 270, 35, "Restart")
+  ButtonGadget(#BTN_UNDO, 295, 706, 270, 35, "Back a Move")
+
+  CheckBoxGadget(#CHK_SOUND, 15, 750, 90, 24, "Sound")
   SetGadgetState(#CHK_SOUND, #True)
-  CheckBoxGadget(#CHK_MUSIC, 110, 732, 90, 24, "Music")
+  CheckBoxGadget(#CHK_MUSIC, 110, 750, 90, 24, "Music")
   SetGadgetState(#CHK_MUSIC, #True)
-  TextGadget(#LBL_VERSION, 400, 734, 165, 20, "v" + #APP_VERSION$, #PB_Text_Right)
+  TextGadget(#LBL_VERSION, 400, 752, 165, 20, "v" + #APP_VERSION$, #PB_Text_Right)
 
-  TextGadget(#LBL_STATUS, 15, 770, 550, 30, "", #PB_Text_Center)
+  TextGadget(#LBL_STATUS, 15, 788, 550, 30, "", #PB_Text_Center)
   
   LoadUIFont()
   InitBgm()
@@ -69,7 +78,8 @@ If OpenWindow(#WIN_MAIN, #PB_Ignore, #PB_Ignore, 580, 820, "TinyGomoku " + #APP_
   ApplyAiPrefsToUi()
   SyncCanvasSize()
   BindGadgetEvent(#CANVAS, @CanvasGadgetEvent())
-  
+  SetReplayToolbarEnabled(#False)
+
   InitBoard()
   DrawBoard()
   StartBgm()
@@ -78,6 +88,7 @@ If OpenWindow(#WIN_MAIN, #PB_Ignore, #PB_Ignore, 580, 820, "TinyGomoku " + #APP_
   Repeat
     NetPoll()
     AiPoll()
+    ReplayPoll()
     EffectsTick()
     MusicTick()
   
@@ -153,6 +164,32 @@ If OpenWindow(#WIN_MAIN, #PB_Ignore, #PB_Ignore, 580, 820, "TinyGomoku " + #APP_
   
           Case #BTN_UNDO
             UndoMove()
+            DrawBoard()
+
+          Case #BTN_SAVE_RECORD
+            SaveGameRecord()
+
+          Case #BTN_OPEN_REPLAY
+            OpenGameReplay()
+            DrawBoard()
+
+          Case #BTN_REPLAY_PREV
+            ReplayStepBack()
+            DrawBoard()
+
+          Case #BTN_REPLAY_PLAY
+            ReplayToggleAuto()
+
+          Case #BTN_REPLAY_NEXT
+            ReplayStepForward()
+            DrawBoard()
+
+          Case #BTN_REPLAY_END
+            ReplayGoEnd()
+            DrawBoard()
+
+          Case #BTN_REPLAY_EXIT
+            StopReplay()
             DrawBoard()
         EndSelect
     EndSelect
