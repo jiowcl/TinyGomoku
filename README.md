@@ -10,12 +10,12 @@ A tiny Gomoku (Five in a Row) game written in PureBasic, with local play, AI, an
 
 ## Environment
 
-- Windows 11 above (recommend)
+- Windows 11 above (recommend) / Linux (Ubuntu 26.04)  
 - PureBasic 6.40 above (recommend)
 
 ## How to Build
 
-Building requires the PureBasic Compiler and is tested under Windows 11.  
+Building requires the PureBasic Compiler and is tested under Windows 11 / Linux (Ubuntu 26.04).  
 Module features require PureBasic 5.20 and above.
 
 Open `TinyGomoku/TinyGomoku.pbp` in PureBasic, or compile `TinyGomoku/TinyGomoku.pb` to `TinyGomoku/Output/TinyGomoku.exe`.
